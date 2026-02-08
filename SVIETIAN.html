@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doc & AI</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#fff;
+  color:#333;
+}
+.container{
+  max-width:420px;
+  margin:auto;
+  padding:20px;
+}
+h1{
+  text-align:center;
+  color:#ff8c00;
+}
+.circle{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:rgb(236, 165, 33);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  margin:20px auto;
+  cursor:point150 ;
+  overflow: hidden;
+}
+.scan-icon{
+  width:140px;
+  height:140px;
+  object-fit: contain;
+
+}
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.card{
+  border:2px solid orange;
+  padding:15px;
+  text-align:center;
+  border-radius:12px;
+  cursor:pointer;
+}
+.doctor-box {
+  background: #fff;
+  border: 2px solid orange;
+  border-radius: 12px;
+  padding: 16px;
+  width: 90%;
+  max-width: 400px;
+  margin: 20px auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.doctor-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.doctor-box li {
+  padding: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+}
+
+.doctor-box {
+  width: 300px;
+  margin: 30px auto;
+  background: #f2f2f2;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.doctor-box {
+  width: 300px;
+  margin: 30px auto;
+  background: #f2f2f2;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.doc-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.green { color: green; }
+.red { color: red; }
+
+.green { color: green; }
+.red { color: red; }
+.section{
+  display:none;
+}
+.back{
+  color:orange;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+.token{
+  font-size:22px;
+  color:green;
+}
+.chat{
+  border:1px solid #ccc;
+  height:200px;
+  padding:10px;
+  overflow:auto;
+  margin-bottom:10px;
+}
+input,select,button{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+}
+button{
+  background:orange;
+  border:none;
+  color:white;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+<div class="container"100
+
+<!-- HOME -->
+<div id="home">
+  <h1>👑<b>Doc & AI</b></h1>
+
+  <!-- SCAN -->
+  <div class="circle" onclick="normalScan()"> 
+    <img src="scanner-removebg-preview.png" class="scan-icon">
+    
+  </div>
+  <p align="center"><b>Scan for normal OPD booking</b></p>
+
+  <div id="normalToken"></div>
+
+  <!-- OPTIONS -->
+  <div class="options">
+    <div class="card" onclick="show('docs')"><b>Doctor Availability</b></div>
+    <div class="card" onclick="show('ai')"><b>AI Doc Assistant</b></div>
+    <div class="card" onclick="show('pre')"><b>Pre Booking</b></div>
+    <div class="card" onclick="show('video')"><b>Vedio Call Booking </b></div>
+  </div>
+</div>
+
+<!-- DOCTOR AVAILABILITY -->
+<div id="docs" class="section">
+  <div class="back" onclick="back()">← Back</div>
+  <h2>Doctors List</h2>
+  <div class="doctor-box">
+  <ol>
+  <div>  <li>Dr. Sharma – Physician – ✅ Available (10am–2pm)</li></div>
+    <li>Dr. Mehta – ENT – ❌ Not Available</li>
+    <li>Dr. Khan – Orthopedic – ✅ Available (4pm–8pm)</li>
+  </ol>
+  </div>
+</div>
+<!-- doc card -->
+ <h3> Most Recommended Doc</h3>
+<div class="doctor-box">
+  <div class="doc-card">
+    Dr. Pragati – Physician  
+    <span class="green">Available (10am–2pm)</span>
+  </div>
+
+  <div class="doc-card">
+    Dr. Sahiba – ENT  
+    <span class="green">  Available (2pm-3pm)</span>
+  </div>
+
+  <div class="doc-card">
+    Dr. Sudipta – Orthopedic  
+    <span class="green">Available (4pm–8pm)</span>
+  </div>
+  <div class="doc-card">
+    Dr.Prashant - Neurologist
+    <span class="green" >Available  (9pm-11pm)</span>
+  </div>
+</div>
+
+<!-- AI DOC ASSISTANT -->
+<div id="ai" class="section">
+  <div class="back" onclick="back()">← Back</div>
+  <h2>AI Doc Assistant</h2>
+  <div class="chat" id="chat">
+    <p><b>AI:</b> Hi! Tell me your problem.</p>
+  </div>
+  <input id="msg" placeholder="Type here...">
+  <button onclick="send()">Send</button>
+</div>
+
+<!-- PRE BOOKING -->
+<div id="pre" class="section">
+  <div class="back" onclick="back()">← Back</div>
+  <h2>Pre Booking</h2>
+  <input placeholder="Your Name">
+  <input placeholder="Problem / Reason">
+  <button onclick="preBook()">Pay ₹200 & Book</button>
+  <div id="preResult"></div>
+</div>
+
+<!-- VIDEO BOOKING -->
+<div id="video" class="section">
+  <div class="back" onclick="back()">← Back</div>
+  <h2>Video Call Booking</h2>
+  <input placeholder="Your Name">
+  <select>
+    <option>Dr. Sharma – 6pm</option>
+    <option>Dr. Khan – 7pm</option>
+    <option> Dr. Pragati Kesherwani</option>
+    <option> Dr. Sahiba Sheikh</option>
+    <option> Dr. Sudipta </option>
+    <option> Dr. Prashant Kumar</option>
+  </select>
+  <button onclick="videoBook()">Book Video Call</button>
+  <div id="videoResult"></div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+  document.getElementById("home").style.display="none";
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+function back(){
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById("home").style.display="block";
+}
+function normalScan(){
+  let t=Math.floor(Math.random()*100);
+  document.getElementById("normalToken").innerHTML=
+   `<p align="center" class="token">Token #${t}<br>Expected Time: 45 min</p>`;
+}
+function send(){
+  let m=document.getElementById("msg").value;
+  let chat=document.getElementById("chat");
+  chat.innerHTML+=`<p><b>You:</b> ${m}</p>`;
+  chat.innerHTML+=`<p><b>AI:</b> Take rest, drink warm water.</p>`;
+  document.getElementById("msg").value="";
+}
+function preBook(){
+  document.getElementById("preResult").innerHTML=
+   "<p class='token'>Pre-book Token #PB"+Math.floor(Math.random()*100)+"</p>";
+}
+function videoBook(){
+  document.getElementById("videoResult").innerHTML=
+   "<p class='token'>Video Call Confirmed ✔</p>";
+}
+</script>
+
+</body>
+</html>

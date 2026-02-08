@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doc & AI</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:#f2f2f2;
+  display:flex;
+  justify-content:center;
+}
+.app{
+  width:380px;
+  background:white;
+  min-height:100vh;
+  padding:20px;
+}
+h1{
+  text-align:center;
+  color:orange;
+}
+.circle{
+  width:160px;
+  height:160px;
+  background:orange;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:22px;
+  margin:30px auto;
+  cursor:pointer;
+}
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.card{
+  border:2px solid orange;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+}
+.hidden{display:none;}
+button{
+  background:orange;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:10px;
+  margin-top:15px;
+  cursor:pointer;
+}
+.list{
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:10px;
+  margin:8px 0;
+}
+input,select{
+  width:100%;
+  padding:8px;
+  margin-top:8px;
+}
+.chat{
+  height:220px;
+  border:1px solid #ccc;
+  padding:10px;
+  overflow-y:auto;
+}
+.msg{
+  margin:6px 0;
+}
+.user{color:blue;}
+.ai{color:green;}
+.token{
+  font-size:30px;
+  color:orange;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<!-- HOME -->
+<div id="home">
+<h1>👑 Doc & AI</h1>
+<div class="circle" onclick="show('menu')">📷 Scan</div>
+<p align="center">Scan here to register</p>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="hidden">
+<div class="options">
+<div class="card" onclick="show('docs')">Doctor Availability</div>
+<div class="card" onclick="show('ai')">AI Doc Assistant</div>
+<div class="card" onclick="show('pre')">Pre Booking</div>
+<div class="card" onclick="show('video')">Video Call Booking</div>
+</div>
+<button onclick="show('home')">⬅ Back</button>
+</div>
+
+<!-- DOCTOR LIST -->
+<div id="docs" class="hidden">
+<h3>Available Doctors</h3>
+
+<div class="list">👨‍⚕ Dr. Sharma (Cold & Fever)<br>Status: ✅ Available<br>Time: 10AM–2PM</div>
+<div class="list">👩‍⚕ Dr. Mehta (Skin)<br>Status: ❌ Not Available<br>Time: 4PM–7PM</div>
+<div class="list">👨‍⚕ Dr. Khan (Heart)<br>Status: ✅ Available<br>Time: 1PM–5PM</div>
+
+<button onclick="show('menu')">⬅ Back</button>
+</div>
+
+<!-- AI CHAT -->
+<div id="ai" class="hidden">
+<h3>AI Doc Assistant</h3>
+<div class="chat" id="chat"></div>
+<input id="userMsg" placeholder="Type problem..." />
+<button onclick="sendMsg()">Send</button>
+<button onclick="show('menu')">⬅ Back</button>
+</div>
+
+<!-- PRE BOOKING -->
+<div id="pre" class="hidden">
+<h3>Pre Booking</h3>
+<input placeholder="Your Name" id="pname">
+<input placeholder="Reason" id="preason">
+<button onclick="preBook()">Pay ₹200</button>
+<div id="ptoken"></div>
+<button onclick="show('menu')">⬅ Back</button>
+</div>
+
+<!-- VIDEO CALL -->
+<div id="video" class="hidden">
+<h3>Video Call Booking</h3>
+<input placeholder="Your Name">
+<select>
+<option>Select Doctor</option>
+<option>Dr. Sharma – 5PM</option>
+<option>Dr. Khan – 6PM</option>
+</select>
+<button onclick="videoToken()">Book Video Call</button>
+<div id="vtoken"></div>
+<button onclick="show('menu')">⬅ Back</button>
+</div>
+
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll('.app > div').forEach(d=>d.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+function sendMsg(){
+let msg=document.getElementById("userMsg").value;
+let chat=document.getElementById("chat");
+chat.innerHTML+=`<div class="msg user">You: ${msg}</div>`;
+let reply="Take rest, drink warm water, use steam inhalation.";
+if(msg.toLowerCase().includes("fever")) reply="Take paracetamol & consult doctor.";
+chat.innerHTML+=`<div class="msg ai">AI: ${reply}</div>`;
+document.getElementById("userMsg").value="";
+}
+
+function preBook(){
+let t=Math.floor(100+Math.random()*900);
+document.getElementById("ptoken").innerHTML=`<p>Payment Successful ✅</p><div class="token">Token #PB${t}</div>`;
+}
+
+function videoToken(){
+let t=Math.floor(100+Math.random()*900);
+document.getElementById("vtoken").innerHTML=`<div class="token">VC Token #VC${t}</div>`;
+}
+</script>
+
+</body>
+</html>
